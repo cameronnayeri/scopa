@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mamma Lucia's — Scopa Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Alfa+Slab+One&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5e9c9;
+    --cream-2: #ead9a8;
+    --oxblood: #8b1a1a;
+    --oxblood-dark: #5c0e0e;
+    --olive: #5d6b3a;
+    --gold: #d4a437;
+    --gold-bright: #f0c14b;
+    --ink: #1a1208;
+    --paper: #fbf2dc;
+    --shadow: rgba(26, 18, 8, 0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--ink);
+    background:
+      /* checkered tablecloth */
+      repeating-conic-gradient(
+        var(--oxblood) 0deg 90deg,
+        #a83232 90deg 180deg
+      );
+    background-size: 80px 80px;
+    overflow-x: hidden;
+  }
+
+  /* subtle paper grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,0.08) 1px, transparent 1px),
+      radial-gradient(circle at 70% 80%, rgba(0,0,0,0.06) 1px, transparent 1px);
+    background-size: 3px 3px, 5px 5px;
+    opacity: 0.5;
+  }
+
+  #app { position: relative; z-index: 2; min-height: 100vh; }
+
+  /* ============== LOBBY / HOME SCREEN ============== */
+  .home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px 60px;
+  }
+
+  .signboard {
+    background: var(--cream);
+    border: 8px double var(--oxblood-dark);
+    box-shadow:
+      0 0 0 4px var(--gold),
+      0 20px 40px var(--shadow),
+      inset 0 0 60px rgba(139, 26, 26, 0.08);
+    padding: 36px 56px 28px;
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    transform: rotate(-1deg);
+  }
+
+  .signboard::before, .signboard::after {
+    content: '★';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    color: var(--gold);
+    text-shadow: 1px 1px 0 var(--oxblood-dark);
+  }
+  .signboard::before { left: 16px; }
+  .signboard::after { right: 16px; }
+
+  .est {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--olive);
+    text-transform: uppercase;
+  }
+
+  .mamma {
+    font-family: 'Bungee Shade', cursive;
+    font-size: 56px;
+    color: var(--oxblood);
+    line-height: 1;
+    margin: 6px 0 2px;
+    text-shadow: 3px 3px 0 var(--gold);
+  }
+
+  .lucias {
+    font-family: 'Alfa Slab One', serif;
+    font-size: 28px;
+    color: var(--ink);
+    letter-spacing: 2px;
+    font-style: italic;
+  }
+
+  .ribbon {
+    display: inline-block;
+    background: var(--oxblood);
+    color: var(--cream);
+    font-family: 'Alfa Slab One', serif;
+    font-size: 14px;
+    letter-spacing: 6px;
+    padding: 6px 24px;
+    margin-top: 14px;
+    position: relative;
+    text-transform: uppercase;
+  }
+
+  .ribbon::before, .ribbon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+  .ribbon::before {
+    left: -12px;
+    border-width: 14px 12px 14px 0;
+    border-color: transparent var(--oxblood-dark) transparent transparent;
+  }
+  .ribbon::after {
+    right: -12px;
+    border-width: 14px 0 14px 12px;
+    border-color: transparent transparent transparent var(--oxblood-dark);
+  }
+
+  .tagline {
+    font-style: italic;
+    font-size: 18px;
+    color: var(--olive);
+    margin-top: 14px;
+  }
+
+  .menu-card {
+    background: var(--paper);
+    margin-top: 36px;
+    padding: 32px 36px;
+    max-width: 560px;
+    width: 100%;
+    box-shadow: 0 16px 36px var(--shadow);
+    border: 1px solid rgba(139, 26, 26, 0.2);
+    position: relative;
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px dashed var(--oxblood);
+    pointer-events: none;
+  }
+
+  .menu-header {
+    text-align: center;
+    font-family: 'Alfa Slab One', serif;
+    color: var(--oxblood);
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .menu-sub {
+    text-align: center;
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    color: var(--olive);
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+  }
+
+  .menu-sub::before, .menu-sub::after {
+    content: '~';
+    margin: 0 10px;
+    color: var(--gold);
+  }
+
+  .input-row {
+    margin-bottom: 16px;
+  }
+
+  .input-row label {
+    display: block;
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--oxblood-dark);
+    margin-bottom: 6px;
+  }
+
+  .input-row input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--cream);
+    border: 2px solid var(--oxblood);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    border-radius: 0;
+  }
+
+  .input-row input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 164, 55, 0.3);
+  }
+
+  .input-row input.code-input {
+    font-family: 'Alfa Slab One', serif;
+    font-size: 28px;
+    letter-spacing: 8px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+    font-family: 'Alfa Slab One', serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: var(--oxblood);
+    color: var(--cream);
+    border: 2px solid var(--oxblood-dark);
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 0 var(--oxblood-dark);
+    border-radius: 0;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--oxblood-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--ink);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--oxblood-dark);
+  }
+
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn.secondary {
+    background: var(--olive);
+    border-color: #3d4a20;
+    box-shadow: 0 4px 0 #3d4a20;
+  }
+  .btn.secondary:hover:not(:disabled) {
+    background: #3d4a20;
+    box-shadow: 0 6px 0 var(--ink);
+  }
+
+  .btn.gold {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: #a37c1f;
+    box-shadow: 0 4px 0 #a37c1f;
+  }
+  .btn.gold:hover:not(:disabled) {
+    background: var(--gold-bright);
+    box-shadow: 0 6px 0 var(--ink);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    color: var(--olive);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--oxblood);
+    opacity: 0.4;
+  }
+  .divider::before { margin-right: 14px; }
+  .divider::after { margin-left: 14px; }
+
+  .footer-note {
+    margin-top: 28px;
+    font-style: italic;
+    color: var(--cream);
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+    font-size: 16px;
+  }
+
+  /* ============== LOBBY WAIT SCREEN ============== */
+  .lobby-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+  }
+
+  .code-display {
+    background: var(--cream);
+    border: 4px solid var(--oxblood-dark);
+    box-shadow: 0 0 0 3px var(--gold), 0 12px 24px var(--shadow);
+    padding: 20px 36px;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .code-display .label {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--olive);
+    text-transform: uppercase;
+  }
+
+  .code-display .code {
+    font-family: 'Bungee Shade', cursive;
+    font-size: 54px;
+    color: var(--oxblood);
+    letter-spacing: 10px;
+    line-height: 1.1;
+    margin-top: 4px;
+    cursor: pointer;
+    user-select: all;
+  }
+
+  .code-display .copy-hint {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--olive);
+    font-size: 13px;
+  }
+
+  .players-list {
+    background: var(--paper);
+    padding: 24px 32px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 12px 28px var(--shadow);
+    border: 1px solid var(--oxblood);
+  }
+
+  .players-list h3 {
+    font-family: 'Alfa Slab One', serif;
+    color: var(--oxblood);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 16px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .player-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 8px;
+    border-bottom: 1px dashed var(--oxblood);
+    font-size: 20px;
+  }
+
+  .player-row:last-child { border-bottom: none; }
+
+  .player-row .seat {
+    font-family: 'Bungee Shade', cursive;
+    color: var(--oxblood);
+    font-size: 22px;
+    min-width: 32px;
+  }
+
+  .player-row .you {
+    margin-left: auto;
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 2px 8px;
+    letter-spacing: 2px;
+  }
+
+  .player-row .host {
+    margin-left: auto;
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    background: var(--olive);
+    color: var(--cream);
+    padding: 2px 8px;
+    letter-spacing: 2px;
+  }
+  .player-row .you + .host, .player-row .host + .you { margin-left: 8px; }
+
+  .empty-seat {
+    color: rgba(0,0,0,0.3);
+    font-style: italic;
+  }
+
+  /* ============== GAME TABLE ============== */
+  .table-screen {
+    min-height: 100vh;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--cream);
+    border: 3px solid var(--oxblood-dark);
+    padding: 8px 16px;
+    box-shadow: 0 4px 12px var(--shadow);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topbar .room {
+    font-family: 'Alfa Slab One', serif;
+    color: var(--oxblood);
+    letter-spacing: 3px;
+    font-size: 18px;
+  }
+
+  .topbar .turn-indicator {
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--olive);
+    text-transform: uppercase;
+  }
+
+  .topbar .turn-indicator .name {
+    color: var(--oxblood);
+    font-weight: bold;
+  }
+
+  .topbar .leave-btn {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    background: transparent;
+    border: 1px solid var(--oxblood);
+    color: var(--oxblood);
+    padding: 4px 10px;
+    cursor: pointer;
+    letter-spacing: 2px;
+  }
+  .topbar .leave-btn:hover { background: var(--oxblood); color: var(--cream); }
+
+  .opponents {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .opponent {
+    background: var(--cream);
+    border: 2px solid var(--oxblood-dark);
+    padding: 8px 14px;
+    text-align: center;
+    min-width: 110px;
+    position: relative;
+  }
+
+  .opponent.active {
+    box-shadow: 0 0 0 3px var(--gold), 0 0 20px rgba(240, 193, 75, 0.6);
+    animation: pulse-gold 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 0 3px var(--gold), 0 0 20px rgba(240, 193, 75, 0.6); }
+    50% { box-shadow: 0 0 0 3px var(--gold-bright), 0 0 30px rgba(240, 193, 75, 0.9); }
+  }
+
+  .opponent .name {
+    font-family: 'Alfa Slab One', serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--oxblood);
+  }
+
+  .opponent .meta {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    color: var(--olive);
+    letter-spacing: 1px;
+  }
+
+  .opponent-hand {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 4px;
+  }
+
+  .card-back-mini {
+    width: 18px;
+    height: 26px;
+    background: var(--oxblood);
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+  }
+
+  /* the green felt table */
+  .felt {
+    background:
+      radial-gradient(ellipse at center, #2d5e2a 0%, #1d3f1c 80%);
+    border: 14px solid #4a2f15;
+    border-radius: 50% / 18%;
+    padding: 36px 24px;
+    box-shadow:
+      inset 0 0 60px rgba(0,0,0,0.5),
+      0 16px 40px rgba(0,0,0,0.5);
+    min-height: 200px;
+    position: relative;
+    flex: 1;
+  }
+
+  .felt::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 2px solid rgba(212, 164, 55, 0.3);
+    border-radius: 50% / 18%;
+    pointer-events: none;
+  }
+
+  .deck-area {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .deck {
+    width: 60px;
+    height: 88px;
+    background: var(--oxblood);
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+    position: relative;
+    box-shadow: 2px 2px 0 var(--ink), 4px 4px 0 var(--oxblood-dark);
+  }
+
+  .deck::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed var(--gold);
+    border-radius: 3px;
+  }
+
+  .deck::after {
+    content: '♠';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--gold);
+    font-size: 26px;
+  }
+
+  .deck-count {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    color: var(--cream);
+    letter-spacing: 1px;
+  }
+
+  .table-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 120px;
+    padding: 20px 80px 20px 20px;
+  }
+
+  /* card styling */
+  .card {
+    width: 72px;
+    height: 108px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    user-select: none;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 6px;
+    font-family: 'Alfa Slab One', serif;
+  }
+
+  .card.suit-denari { color: #b8860b; }
+  .card.suit-coppe  { color: #8b1a1a; }
+  .card.suit-spade  { color: #2c3e50; }
+  .card.suit-bastoni { color: #5d6b3a; }
+
+  .card.selectable:hover {
+    transform: translateY(-8px) rotate(2deg);
+    box-shadow: 4px 8px 14px rgba(0,0,0,0.5);
+  }
+
+  .card.selected {
+    transform: translateY(-12px);
+    box-shadow: 0 0 0 3px var(--gold-bright), 4px 8px 14px rgba(0,0,0,0.6);
+  }
+
+  .card.capturable {
+    box-shadow: 0 0 0 3px var(--olive), 2px 2px 6px rgba(0,0,0,0.4);
+  }
+
+  .card .value-tl, .card .value-br {
+    font-size: 16px;
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .card .value-br { transform: rotate(180deg); align-self: flex-end; }
+
+  .card .suit-symbol-sm { font-size: 14px; }
+
+  .card .center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .card .face-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+
+  /* player area */
+  .my-area {
+    background: var(--cream);
+    border: 3px solid var(--oxblood-dark);
+    padding: 12px 16px;
+    box-shadow: 0 -6px 20px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .my-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .my-name {
+    font-family: 'Alfa Slab One', serif;
+    color: var(--oxblood);
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .my-stats {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    color: var(--olive);
+    letter-spacing: 1px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .my-stats span b { color: var(--oxblood); font-weight: normal; font-family: 'Alfa Slab One', serif; }
+
+  .my-hand {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 116px;
+  }
+
+  .action-bar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .action-bar .btn {
+    width: auto;
+    padding: 10px 22px;
+    margin: 0;
+  }
+
+  .hint {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    text-align: center;
+    color: var(--olive);
+    font-size: 15px;
+    min-height: 22px;
+  }
+
+  /* toast / log */
+  .log {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .toast {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 8px 18px;
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    border: 2px solid var(--gold);
+    animation: toast-in 0.3s ease-out, toast-out 0.4s ease-in 2.6s forwards;
+    text-transform: uppercase;
+  }
+
+  .toast.scopa {
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 18px;
+    padding: 12px 28px;
+    border-color: var(--oxblood);
+    animation: scopa-pop 0.5s ease-out, toast-out 0.4s ease-in 2.6s forwards;
+  }
+
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes toast-out {
+    to { opacity: 0; transform: translateY(-20px); }
+  }
+  @keyframes scopa-pop {
+    0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+    60% { opacity: 1; transform: scale(1.15) rotate(2deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  /* capture choice modal */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+  }
+
+  .modal {
+    background: var(--paper);
+    border: 4px solid var(--oxblood-dark);
+    box-shadow: 0 0 0 3px var(--gold), 0 20px 50px rgba(0,0,0,0.8);
+    padding: 28px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal h2 {
+    font-family: 'Alfa Slab One', serif;
+    color: var(--oxblood);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .modal .modal-sub {
+    text-align: center;
+    font-style: italic;
+    color: var(--olive);
+    margin-bottom: 18px;
+  }
+
+  .capture-option {
+    background: var(--cream);
+    border: 2px solid var(--oxblood);
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.15s, transform 0.15s;
+  }
+
+  .capture-option:hover {
+    background: var(--gold);
+    transform: scale(1.02);
+  }
+
+  .capture-option .card { cursor: pointer; pointer-events: none; }
+
+  /* game over */
+  .gameover {
+    background: var(--paper);
+    padding: 32px;
+    max-width: 540px;
+    margin: 40px auto;
+    border: 4px double var(--oxblood-dark);
+    box-shadow: 0 0 0 3px var(--gold), 0 20px 50px var(--shadow);
+  }
+
+  .gameover h1 {
+    font-family: 'Bungee Shade', cursive;
+    color: var(--oxblood);
+    font-size: 38px;
+    text-align: center;
+    text-shadow: 2px 2px 0 var(--gold);
+  }
+
+  .gameover .winner {
+    text-align: center;
+    font-family: 'Alfa Slab One', serif;
+    font-size: 22px;
+    color: var(--olive);
+    margin: 10px 0 20px;
+  }
+
+  .scoreboard {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+
+  .scoreboard th, .scoreboard td {
+    padding: 8px 10px;
+    border-bottom: 1px dashed var(--oxblood);
+    text-align: center;
+  }
+
+  .scoreboard th {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--oxblood);
+    text-transform: uppercase;
+  }
+
+  .scoreboard td {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+  }
+
+  .scoreboard td.total {
+    font-family: 'Alfa Slab One', serif;
+    color: var(--oxblood);
+  }
+
+  /* responsive */
+  @media (max-width: 600px) {
+    .mamma { font-size: 40px; }
+    .lucias { font-size: 22px; }
+    .signboard { padding: 24px 24px 20px; }
+    .card { width: 58px; height: 88px; }
+    .card .center { font-size: 22px; }
+    .deck-area { top: 10px; right: 10px; }
+    .deck { width: 46px; height: 68px; }
+    .felt { padding: 24px 12px; }
+    .table-cards { padding: 12px 60px 12px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<div class="log" id="log"></div>
+
+<script>
+// =============================================================
+// SCOPA — Italian-American style. Single-file vanilla JS.
+// =============================================================
+
+const SUITS = ['denari', 'coppe', 'spade', 'bastoni'];
+const SUIT_SYMBOL = { denari: '●', coppe: '♥', spade: '♠', bastoni: '♣' };
+const SUIT_LABEL = { denari: 'DENARI', coppe: 'COPPE', spade: 'SPADE', bastoni: 'BASTONI' };
+const VALUE_LABEL = { 1: 'A', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: 'F', 9: 'C', 10: 'R' };
+const FACE_NAME = { 8: 'FANTE', 9: 'CAVALLO', 10: 'RE' };
+
+const POLL_MS = 1500;
+const LOBBY_TTL_MS = 1000 * 60 * 60 * 6; // 6 hours
+
+// ---- persistent identity ----
+function getPlayerId() {
+  let id = sessionStorage.getItem('scopa_pid');
+  if (!id) {
+    id = 'p_' + Math.random().toString(36).slice(2, 10);
+    sessionStorage.setItem('scopa_pid', id);
+  }
+  return id;
+}
+
+let state = {
+  screen: 'home',
+  name: '',
+  code: '',
+  isHost: false,
+  lobby: null,
+  selectedHandIdx: null,
+  selectedTableIdxs: [],
+  pendingCaptureOptions: null,
+  pollTimer: null,
+  lastUpdate: 0
+};
+
+const playerId = getPlayerId();
+
+// ---- card deck logic ----
+function buildDeck() {
+  const deck = [];
+  for (const suit of SUITS) {
+    for (let v = 1; v <= 10; v++) {
+      deck.push({ suit, value: v });
+    }
+  }
+  return deck;
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function cardKey(c) { return c.suit + '-' + c.value; }
+
+// initial table cannot have 3 kings (rule). If so, reshuffle.
+function dealInitial(numPlayers) {
+  let deck, table, hands;
+  let attempts = 0;
+  do {
+    deck = shuffle(buildDeck());
+    table = deck.splice(0, 4);
+    attempts++;
+  } while (table.filter(c => c.value === 10).length >= 3 && attempts < 50);
+
+  hands = {};
+  return { deck, table, hands };
+}
+
+// find all subsets of table cards that sum to target. Single match by value preferred.
+function findCaptures(playedCard, table) {
+  // Rule: if exact-value match exists, MUST take a single card (not a sum).
+  const exact = table.map((c, i) => ({ c, i })).filter(x => x.c.value === playedCard.value);
+  if (exact.length > 0) {
+    return exact.map(x => [x.i]);
+  }
+  // Face cards (8,9,10) can only capture by exact match
+  if (playedCard.value >= 8) return [];
+  // otherwise find subsets summing to value (only number cards 1-7 sum, face cards excluded)
+  const numericIdxs = table.map((c, i) => ({ c, i })).filter(x => x.c.value <= 7);
+  const results = [];
+  const target = playedCard.value;
+  function recurse(start, picked, sum) {
+    if (sum === target && picked.length > 0) {
+      results.push([...picked]);
+      return;
+    }
+    if (sum >= target) return;
+    for (let k = start; k < numericIdxs.length; k++) {
+      picked.push(numericIdxs[k].i);
+      recurse(k + 1, picked, sum + numericIdxs[k].c.value);
+      picked.pop();
+    }
+  }
+  recurse(0, [], 0);
+  return results;
+}
+
+// scoring
+function scoreGame(lobby) {
+  const players = lobby.players;
+  const captured = lobby.captured || {};
+  const scope = lobby.scope || {};
+
+  const results = players.map(p => {
+    const myCards = captured[p.id] || [];
+    return {
+      id: p.id,
+      name: p.name,
+      cards: myCards.length,
+      denariCount: myCards.filter(c => c.suit === 'denari').length,
+      hasSettebello: myCards.some(c => c.suit === 'denari' && c.value === 7),
+      scope: scope[p.id] || 0,
+      primieraValue: primieraValue(myCards),
+      myCards
+    };
+  });
+
+  // most cards
+  const maxCards = Math.max(...results.map(r => r.cards));
+  const cardWinners = results.filter(r => r.cards === maxCards);
+  if (cardWinners.length === 1) cardWinners[0].pointCards = 1; else cardWinners.forEach(r => r.pointCards = 0);
+
+  // most denari
+  const maxDen = Math.max(...results.map(r => r.denariCount));
+  const denWinners = results.filter(r => r.denariCount === maxDen);
+  if (denWinners.length === 1) denWinners[0].pointDenari = 1; else denWinners.forEach(r => r.pointDenari = 0);
+
+  // primiera
+  const maxPrim = Math.max(...results.map(r => r.primieraValue));
+  const primWinners = results.filter(r => r.primieraValue === maxPrim);
+  if (primWinners.length === 1) primWinners[0].pointPrimiera = 1; else primWinners.forEach(r => r.pointPrimiera = 0);
+
+  results.forEach(r => {
+    r.pointCards = r.pointCards || 0;
+    r.pointDenari = r.pointDenari || 0;
+    r.pointPrimiera = r.pointPrimiera || 0;
+    r.pointSettebello = r.hasSettebello ? 1 : 0;
+    r.total = r.pointCards + r.pointDenari + r.pointPrimiera + r.pointSettebello + r.scope;
+  });
+
+  return results;
+}
+
+// primiera scoring uses these card values for points
+const PRIMIERA_VAL = { 7: 21, 6: 18, 1: 16, 5: 15, 4: 14, 3: 13, 2: 12, 8: 10, 9: 10, 10: 10 };
+
+function primieraValue(cards) {
+  // best card per suit, then sum (need cards from all 4 suits ideally)
+  let total = 0;
+  for (const suit of SUITS) {
+    const suited = cards.filter(c => c.suit === suit);
+    if (suited.length === 0) return 0; // need every suit to have primiera, but for comparison we sum what we have. Many rule variants — we'll use sum-with-zero-if-missing
+    const best = Math.max(...suited.map(c => PRIMIERA_VAL[c.value]));
+    total += best;
+  }
+  return total;
+}
+
+// =============== STORAGE (multiplayer) ===============
+async function loadLobby(code) {
+  try {
+    const r = await window.storage.get('lobby:' + code, true);
+    return r ? JSON.parse(r.value) : null;
+  } catch { return null; }
+}
+
+async function saveLobby(code, lobby) {
+  lobby.updatedAt = Date.now();
+  try {
+    await window.storage.set('lobby:' + code, JSON.stringify(lobby), true);
+    return true;
+  } catch (e) { console.error('save failed', e); return false; }
+}
+
+function genCode() {
+  // 4 chars, no ambiguous
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for (let i = 0; i < 4; i++) s += alphabet[Math.floor(Math.random() * alphabet.length)];
+  return s;
+}
+
+// =============== UI RENDER ===============
+const app = () => document.getElementById('app');
+
+function render() {
+  if (state.screen === 'home') return renderHome();
+  if (state.screen === 'lobby') return renderLobby();
+  if (state.screen === 'game') return renderGame();
+  if (state.screen === 'over') return renderGameOver();
+}
+
+function renderHome() {
+  app().innerHTML = `
+    <div class="home">
+      <div class="signboard">
+        <div class="est">EST. NINETEEN HUNDRED &amp; FIFTY-SEVEN</div>
+        <div class="mamma">Mamma Lucia's</div>
+        <div class="lucias">— Trattoria &amp; Card Room —</div>
+        <div class="ribbon">Scopa Night</div>
+        <div class="tagline">"Sit down, eat-a somethin', play a few hands"</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-header">Take a Seat</div>
+        <div class="menu-sub">Three to Four Giocatori</div>
+
+        <div class="input-row">
+          <label>Your Name</label>
+          <input id="name-input" type="text" maxlength="16" placeholder="Tony, Vinny, Sal..." value="${escapeHtml(state.name)}" />
+        </div>
+
+        <button class="btn gold" id="host-btn">Open a New Table</button>
+
+        <div class="divider">or join a friend</div>
+
+        <div class="input-row">
+          <label>Table Code</label>
+          <input id="code-input" class="code-input" type="text" maxlength="4" placeholder="ABCD" />
+        </div>
+
+        <button class="btn secondary" id="join-btn">Pull Up a Chair</button>
+      </div>
+
+      <div class="footer-note">~ Family-owned since forever ~</div>
+    </div>
+  `;
+
+  document.getElementById('host-btn').onclick = onHostClick;
+  document.getElementById('join-btn').onclick = onJoinClick;
+  document.getElementById('name-input').oninput = e => { state.name = e.target.value; };
+  document.getElementById('code-input').oninput = e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+}
+
+function renderLobby() {
+  const l = state.lobby;
+  if (!l) { app().innerHTML = '<p style="color:white;text-align:center;padding:40px;">Loading...</p>'; return; }
+
+  const seats = [];
+  const maxSeats = 4;
+  for (let i = 0; i < maxSeats; i++) {
+    const p = l.players[i];
+    if (p) {
+      const isYou = p.id === playerId;
+      const isHost = p.id === l.hostId;
+      seats.push(`
+        <div class="player-row">
+          <span class="seat">${i + 1}.</span>
+          <span>${escapeHtml(p.name)}</span>
+          ${isYou ? '<span class="you">YOU</span>' : ''}
+          ${isHost ? '<span class="host">HOST</span>' : ''}
+        </div>
+      `);
+    } else {
+      seats.push(`
+        <div class="player-row">
+          <span class="seat">${i + 1}.</span>
+          <span class="empty-seat">— empty seat —</span>
+        </div>
+      `);
+    }
+  }
+
+  const canStart = state.isHost && (l.players.length === 2 || l.players.length === 3 || l.players.length === 4);
+
+  app().innerHTML = `
+    <div class="lobby-screen">
+      <div class="signboard" style="transform:none;max-width:520px;">
+        <div class="est">TABLE RESERVED FOR</div>
+        <div class="mamma" style="font-size:38px;">Scopa Night</div>
+      </div>
+
+      <div class="code-display">
+        <div class="label">Tell your friends</div>
+        <div class="code" id="code-text" title="Click to copy">${escapeHtml(l.code)}</div>
+        <div class="copy-hint">click code to copy</div>
+      </div>
+
+      <div class="players-list">
+        <h3>At The Table</h3>
+        ${seats.join('')}
+      </div>
+
+      <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:520px;width:100%;">
+        ${state.isHost ? `<button class="btn gold" id="start-btn" ${canStart ? '' : 'disabled'} style="flex:1;min-width:200px;">${canStart ? 'Deal the Cards' : 'Need at least 2'}</button>` : '<div style="color:var(--cream);font-style:italic;text-align:center;width:100%;text-shadow:1px 1px 2px rgba(0,0,0,0.4);">Waiting for the host to deal...</div>'}
+        <button class="btn" id="leave-btn" style="flex:0 0 auto;background:var(--ink);border-color:#000;box-shadow:0 4px 0 #000;">Leave</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('code-text').onclick = () => {
+    navigator.clipboard.writeText(l.code).then(() => toast('Copied!'));
+  };
+  if (state.isHost) {
+    const sb = document.getElementById('start-btn');
+    if (sb) sb.onclick = onStartGame;
+  }
+  document.getElementById('leave-btn').onclick = onLeaveLobby;
+}
+
+function renderGame() {
+  const l = state.lobby;
+  if (!l || !l.game) { app().innerHTML = '<p style="color:white;text-align:center;padding:40px;">Loading game...</p>'; return; }
+
+  const g = l.game;
+  const me = l.players.find(p => p.id === playerId);
+  const myHand = (g.hands && g.hands[playerId]) || [];
+  const opponents = l.players.filter(p => p.id !== playerId);
+  const currentTurnId = l.players[g.turnIdx].id;
+  const isMyTurn = currentTurnId === playerId;
+  const currentName = l.players[g.turnIdx].name;
+
+  const capturedCount = (g.captured && g.captured[playerId]) ? g.captured[playerId].length : 0;
+  const myScope = (g.scope && g.scope[playerId]) ? g.scope[playerId] : 0;
+  const denariCount = (g.captured && g.captured[playerId]) ? g.captured[playerId].filter(c => c.suit === 'denari').length : 0;
+
+  app().innerHTML = `
+    <div class="table-screen">
+      <div class="topbar">
+        <div class="room">TABLE ${escapeHtml(l.code)}</div>
+        <div class="turn-indicator">Turn: <span class="name">${escapeHtml(currentName)}${isMyTurn ? ' (you)' : ''}</span></div>
+        <button class="leave-btn" id="leave-btn">Leave</button>
+      </div>
+
+      <div class="opponents">
+        ${opponents.map(p => {
+          const handSz = (g.hands && g.hands[p.id]) ? g.hands[p.id].length : 0;
+          const cap = (g.captured && g.captured[p.id]) ? g.captured[p.id].length : 0;
+          const isTheir = p.id === currentTurnId;
+          return `
+            <div class="opponent ${isTheir ? 'active' : ''}">
+              <div class="name">${escapeHtml(p.name)}</div>
+              <div class="meta">cards: ${cap} | hand: ${handSz}</div>
+              <div class="opponent-hand">
+                ${Array(handSz).fill('<div class="card-back-mini"></div>').join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="felt">
+        <div class="deck-area">
+          <div class="deck"></div>
+          <div class="deck-count">deck: ${g.deck.length}</div>
+        </div>
+        <div class="table-cards" id="table-cards">
+          ${g.table.map((c, i) => cardHtml(c, { tableIdx: i, capturable: state.selectedHandIdx !== null && isMyTurn && isCapturableFor(c, i) })).join('')}
+        </div>
+      </div>
+
+      <div class="my-area">
+        <div class="my-header">
+          <div class="my-name">${escapeHtml(me.name)} <span style="color:var(--olive);font-style:italic;font-family:'Cormorant Garamond';font-size:14px;letter-spacing:0;">${isMyTurn ? '— your move' : '— waiting...'}</span></div>
+          <div class="my-stats">
+            <span>Cards: <b>${capturedCount}</b></span>
+            <span>Denari: <b>${denariCount}</b></span>
+            <span>Scope: <b>${myScope}</b></span>
+          </div>
+        </div>
+        <div class="my-hand" id="my-hand">
+          ${myHand.length === 0 ? '<div style="color:var(--olive);font-style:italic;align-self:center;">your hand is empty — waiting for next deal</div>' :
+            myHand.map((c, i) => cardHtml(c, { handIdx: i, selectable: isMyTurn, selected: state.selectedHandIdx === i })).join('')}
+        </div>
+        <div class="hint" id="hint">${isMyTurn ? (state.selectedHandIdx === null ? 'Pick a card from your hand' : 'Tap matching table cards or play it down') : `Waiting for ${escapeHtml(currentName)}...`}</div>
+        <div class="action-bar">
+          ${isMyTurn && state.selectedHandIdx !== null ? `
+            <button class="btn secondary" id="confirm-btn">Confirm Play</button>
+            <button class="btn" id="cancel-btn" style="background:var(--ink);border-color:#000;box-shadow:0 4px 0 #000;">Cancel</button>
+          ` : ''}
+        </div>
+      </div>
+    </div>
+
+    ${state.pendingCaptureOptions ? renderCaptureModal() : ''}
+  `;
+
+  // attach handlers
+  document.getElementById('leave-btn').onclick = onLeaveLobby;
+
+  if (isMyTurn) {
+    document.querySelectorAll('#my-hand .card[data-hand-idx]').forEach(el => {
+      el.onclick = () => {
+        const i = parseInt(el.dataset.handIdx);
+        state.selectedHandIdx = (state.selectedHandIdx === i) ? null : i;
+        state.selectedTableIdxs = [];
+        render();
+      };
+    });
+
+    document.querySelectorAll('#table-cards .card[data-table-idx]').forEach(el => {
+      el.onclick = () => {
+        if (state.selectedHandIdx === null) return;
+        const i = parseInt(el.dataset.tableIdx);
+        // toggle selection
+        if (state.selectedTableIdxs.includes(i)) {
+          state.selectedTableIdxs = state.selectedTableIdxs.filter(x => x !== i);
+        } else {
+          state.selectedTableIdxs = [...state.selectedTableIdxs, i];
+        }
+        render();
+      };
+    });
+
+    const cb = document.getElementById('confirm-btn');
+    if (cb) cb.onclick = onConfirmPlay;
+    const cn = document.getElementById('cancel-btn');
+    if (cn) cn.onclick = () => { state.selectedHandIdx = null; state.selectedTableIdxs = []; render(); };
+  }
+
+  // modal handlers
+  if (state.pendingCaptureOptions) {
+    document.querySelectorAll('.capture-option').forEach((el, idx) => {
+      el.onclick = () => onChooseCapture(idx);
+    });
+  }
+}
+
+function isCapturableFor(tableCard, idx) {
+  if (state.selectedHandIdx === null) return false;
+  const me = state.lobby.players.find(p => p.id === playerId);
+  const myHand = state.lobby.game.hands[playerId] || [];
+  const played = myHand[state.selectedHandIdx];
+  if (!played) return false;
+  const opts = findCaptures(played, state.lobby.game.table);
+  return opts.some(opt => opt.includes(idx));
+}
+
+function renderCaptureModal() {
+  const opts = state.pendingCaptureOptions.options;
+  const playedCard = state.pendingCaptureOptions.playedCard;
+  return `
+    <div class="modal-bg">
+      <div class="modal">
+        <h2>Choose Your Take</h2>
+        <div class="modal-sub">You played ${cardName(playedCard)} — pick which combination to capture</div>
+        ${opts.map((opt, i) => `
+          <div class="capture-option" data-opt-idx="${i}">
+            ${opt.map(idx => {
+              const c = state.lobby.game.table[idx];
+              return cardHtml(c, {});
+            }).join('')}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function cardHtml(c, opts = {}) {
+  const isFace = c.value >= 8;
+  const sym = SUIT_SYMBOL[c.suit];
+  const label = VALUE_LABEL[c.value];
+  const classes = ['card', 'suit-' + c.suit];
+  if (opts.selectable) classes.push('selectable');
+  if (opts.selected) classes.push('selected');
+  if (opts.capturable) classes.push('capturable');
+  let attrs = '';
+  if (opts.handIdx !== undefined) attrs += ` data-hand-idx="${opts.handIdx}"`;
+  if (opts.tableIdx !== undefined) attrs += ` data-table-idx="${opts.tableIdx}"`;
+
+  let centerContent;
+  if (isFace) {
+    centerContent = `<div class="center">${sym}<div class="face-label">${FACE_NAME[c.value]}</div></div>`;
+  } else {
+    // show value+suit in middle
+    let middle = '';
+    if (c.value === 1) middle = sym;
+    else {
+      // grid of suit symbols
+      middle = Array(c.value).fill(sym).join(' ');
+      if (c.value >= 5) middle = `<span style="font-size:18px;">${middle}</span>`;
+    }
+    centerContent = `<div class="center">${middle}</div>`;
+  }
+
+  return `
+    <div class="${classes.join(' ')}"${attrs}>
+      <div class="value-tl">${label}<span class="suit-symbol-sm">${sym}</span></div>
+      ${centerContent}
+      <div class="value-br">${label}<span class="suit-symbol-sm">${sym}</span></div>
+    </div>
+  `;
+}
+
+function cardName(c) {
+  if (c.value >= 8) return FACE_NAME[c.value] + ' of ' + SUIT_LABEL[c.suit];
+  return VALUE_LABEL[c.value] + ' of ' + SUIT_LABEL[c.suit];
+}
+
+function renderGameOver() {
+  const l = state.lobby;
+  const results = scoreGame(l.game);
+  results.sort((a, b) => b.total - a.total);
+  const winner = results[0];
+  const isTie = results.length > 1 && results[1].total === winner.total;
+
+  app().innerHTML = `
+    <div class="gameover">
+      <h1>That's All Folks!</h1>
+      <div class="winner">${isTie ? "It's a tie!" : escapeHtml(winner.name) + ' takes the table'}</div>
+      <table class="scoreboard">
+        <thead>
+          <tr><th>Player</th><th>Cards</th><th>Denari</th><th>7-Bello</th><th>Primiera</th><th>Scope</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          ${results.map(r => `
+            <tr>
+              <td>${escapeHtml(r.name)}</td>
+              <td>${r.pointCards}</td>
+              <td>${r.pointDenari}</td>
+              <td>${r.pointSettebello}</td>
+              <td>${r.pointPrimiera}</td>
+              <td>${r.scope}</td>
+              <td class="total">${r.total}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+      <p style="font-style:italic;text-align:center;color:var(--olive);margin-bottom:14px;">
+        "Eh, come back next time. Bring some friends, eh?"
+      </p>
+      ${state.isHost ? '<button class="btn gold" id="rematch-btn">Rematch — Deal Again</button>' : '<p style="text-align:center;font-style:italic;">Waiting for host to deal again...</p>'}
+      <button class="btn" id="exit-btn" style="background:var(--ink);border-color:#000;box-shadow:0 4px 0 #000;margin-top:10px;">Back to Home</button>
+    </div>
+  `;
+
+  if (state.isHost) {
+    document.getElementById('rematch-btn').onclick = onRematch;
+  }
+  document.getElementById('exit-btn').onclick = onLeaveLobby;
+}
+
+// =============== EVENT HANDLERS ===============
+
+async function onHostClick() {
+  const name = state.name.trim();
+  if (!name) { toast('Tell us your name!'); return; }
+
+  // try to generate a unique code
+  let code, existing;
+  for (let i = 0; i < 5; i++) {
+    code = genCode();
+    existing = await loadLobby(code);
+    if (!existing || Date.now() - (existing.updatedAt || 0) > LOBBY_TTL_MS) break;
+  }
+
+  const lobby = {
+    code,
+    hostId: playerId,
+    players: [{ id: playerId, name }],
+    status: 'waiting',
+    game: null,
+    updatedAt: Date.now()
+  };
+
+  const ok = await saveLobby(code, lobby);
+  if (!ok) { toast('Could not open table'); return; }
+
+  state.code = code;
+  state.isHost = true;
+  state.lobby = lobby;
+  state.screen = 'lobby';
+  startPolling();
+  render();
+}
+
+async function onJoinClick() {
+  const name = state.name.trim();
+  if (!name) { toast('Tell us your name!'); return; }
+  const code = document.getElementById('code-input').value.trim().toUpperCase();
+  if (code.length !== 4) { toast('Code must be 4 characters'); return; }
+
+  const lobby = await loadLobby(code);
+  if (!lobby) { toast("No such table"); return; }
+  if (lobby.status !== 'waiting') { toast('Game already in progress'); return; }
+  if (lobby.players.length >= 4) { toast('Table is full'); return; }
+  if (lobby.players.some(p => p.id === playerId)) {
+    // rejoin
+    state.code = code;
+    state.isHost = (lobby.hostId === playerId);
+    state.lobby = lobby;
+    state.screen = 'lobby';
+    startPolling();
+    render();
+    return;
+  }
+
+  lobby.players.push({ id: playerId, name });
+  const ok = await saveLobby(code, lobby);
+  if (!ok) { toast('Could not join'); return; }
+
+  state.code = code;
+  state.isHost = false;
+  state.lobby = lobby;
+  state.screen = 'lobby';
+  startPolling();
+  render();
+}
+
+async function onLeaveLobby() {
+  stopPolling();
+  if (state.lobby) {
+    const fresh = await loadLobby(state.code);
+    if (fresh) {
+      fresh.players = fresh.players.filter(p => p.id !== playerId);
+      if (fresh.players.length === 0) {
+        try { await window.storage.delete('lobby:' + state.code, true); } catch {}
+      } else {
+        if (fresh.hostId === playerId) fresh.hostId = fresh.players[0].id;
+        await saveLobby(state.code, fresh);
+      }
+    }
+  }
+  state = {
+    screen: 'home', name: state.name, code: '', isHost: false, lobby: null,
+    selectedHandIdx: null, selectedTableIdxs: [], pendingCaptureOptions: null, pollTimer: null, lastUpdate: 0
+  };
+  render();
+}
+
+async function onStartGame() {
+  const lobby = await loadLobby(state.code);
+  if (!lobby) return;
+  if (lobby.hostId !== playerId) return;
+  if (lobby.players.length < 2) return;
+
+  const { deck, table } = dealInitial(lobby.players.length);
+  const hands = {};
+  const captured = {};
+  const scope = {};
+  for (const p of lobby.players) {
+    hands[p.id] = deck.splice(0, 3);
+    captured[p.id] = [];
+    scope[p.id] = 0;
+  }
+
+  lobby.status = 'playing';
+  lobby.game = {
+    deck,
+    table,
+    hands,
+    captured,
+    scope,
+    turnIdx: 0,
+    lastCapturerIdx: null,
+    handsDealt: 1 // number of times 3-card deals have been done
+  };
+
+  await saveLobby(state.code, lobby);
+  state.lobby = lobby;
+  state.screen = 'game';
+  render();
+}
+
+async function onConfirmPlay() {
+  const l = state.lobby;
+  if (!l || !l.game) return;
+  const g = l.game;
+  if (l.players[g.turnIdx].id !== playerId) { toast("Not your turn"); return; }
+  const myHand = g.hands[playerId];
+  const playedIdx = state.selectedHandIdx;
+  if (playedIdx === null || playedIdx >= myHand.length) return;
+  const played = myHand[playedIdx];
+
+  const allOpts = findCaptures(played, g.table);
+
+  // If user selected table cards, validate that selection is a valid capture
+  if (state.selectedTableIdxs.length > 0) {
+    const sel = [...state.selectedTableIdxs].sort();
+    const match = allOpts.find(opt => {
+      const s = [...opt].sort();
+      return s.length === sel.length && s.every((v, i) => v === sel[i]);
+    });
+    if (!match) { toast('Invalid capture selection'); return; }
+    await applyPlay(played, playedIdx, match);
+    return;
+  }
+
+  // No selection: if exactly one capture option, auto-take it
+  if (allOpts.length === 1) {
+    await applyPlay(played, playedIdx, allOpts[0]);
+    return;
+  }
+  if (allOpts.length === 0) {
+    // play to table (no capture)
+    await applyPlay(played, playedIdx, null);
+    return;
+  }
+  // multiple options — show modal
+  state.pendingCaptureOptions = { playedCard: played, playedIdx, options: allOpts };
+  render();
+}
+
+async function onChooseCapture(optIdx) {
+  const pco = state.pendingCaptureOptions;
+  if (!pco) return;
+  const opt = pco.options[optIdx];
+  state.pendingCaptureOptions = null;
+  await applyPlay(pco.playedCard, pco.playedIdx, opt);
+}
+
+async function applyPlay(playedCard, handIdx, captureIdxs) {
+  // re-fetch latest lobby to avoid races
+  const lobby = await loadLobby(state.code);
+  if (!lobby || !lobby.game) return;
+  const g = lobby.game;
+  if (lobby.players[g.turnIdx].id !== playerId) { toast('Turn passed'); return; }
+
+  // remove from hand
+  g.hands[playerId] = g.hands[playerId].filter((_, i) => i !== handIdx);
+
+  let didScopa = false;
+  if (captureIdxs && captureIdxs.length > 0) {
+    const capturedThisTurn = captureIdxs.map(i => g.table[i]);
+    capturedThisTurn.push(playedCard);
+    g.captured[playerId] = [...(g.captured[playerId] || []), ...capturedThisTurn];
+    g.table = g.table.filter((_, i) => !captureIdxs.includes(i));
+    g.lastCapturerIdx = g.turnIdx;
+    // scopa check — table cleared but not on last move overall
+    if (g.table.length === 0) {
+      // Scopa is only awarded if there are still cards to play (not the last play)
+      // Check: any player still has hand cards, or deck still has cards
+      const stillCards = g.deck.length > 0 || Object.values(g.hands).some(h => h.length > 0);
+      if (stillCards) {
+        g.scope[playerId] = (g.scope[playerId] || 0) + 1;
+        didScopa = true;
+      }
+    }
+  } else {
+    g.table.push(playedCard);
+  }
+
+  // advance turn
+  g.turnIdx = (g.turnIdx + 1) % lobby.players.length;
+
+  // Check if all hands are empty — redeal or end
+  const allEmpty = Object.values(g.hands).every(h => h.length === 0);
+  if (allEmpty) {
+    if (g.deck.length > 0) {
+      // redeal 3 each
+      for (const p of lobby.players) {
+        g.hands[p.id] = g.deck.splice(0, Math.min(3, g.deck.length));
+      }
+    } else {
+      // game over — last capturer takes the table
+      if (g.lastCapturerIdx !== null && g.table.length > 0) {
+        const lastId = lobby.players[g.lastCapturerIdx].id;
+        g.captured[lastId] = [...(g.captured[lastId] || []), ...g.table];
+        g.table = [];
+      }
+      lobby.status = 'over';
+    }
+  }
+
+  await saveLobby(state.code, lobby);
+  state.lobby = lobby;
+  state.selectedHandIdx = null;
+  state.selectedTableIdxs = [];
+  if (didScopa) {
+    toast('SCOPA!', 'scopa');
+  }
+  if (lobby.status === 'over') {
+    state.screen = 'over';
+  }
+  render();
+}
+
+async function onRematch() {
+  const lobby = await loadLobby(state.code);
+  if (!lobby) return;
+  if (lobby.hostId !== playerId) return;
+  // reset
+  const { deck, table } = dealInitial(lobby.players.length);
+  const hands = {};
+  const captured = {};
+  const scope = {};
+  for (const p of lobby.players) {
+    hands[p.id] = deck.splice(0, 3);
+    captured[p.id] = [];
+    scope[p.id] = 0;
+  }
+  lobby.status = 'playing';
+  lobby.game = { deck, table, hands, captured, scope, turnIdx: 0, lastCapturerIdx: null, handsDealt: 1 };
+  await saveLobby(state.code, lobby);
+  state.lobby = lobby;
+  state.screen = 'game';
+  render();
+}
+
+// =============== POLLING ===============
+function startPolling() {
+  stopPolling();
+  state.pollTimer = setInterval(pollOnce, POLL_MS);
+}
+function stopPolling() {
+  if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+}
+
+let lastSerialized = null;
+async function pollOnce() {
+  if (!state.code) return;
+  const fresh = await loadLobby(state.code);
+  if (!fresh) {
+    // lobby was deleted
+    if (state.screen !== 'home') {
+      toast('Table closed');
+      stopPolling();
+      state = { screen: 'home', name: state.name, code: '', isHost: false, lobby: null, selectedHandIdx: null, selectedTableIdxs: [], pendingCaptureOptions: null, pollTimer: null, lastUpdate: 0 };
+      render();
+    }
+    return;
+  }
+  // detect change
+  const serialized = JSON.stringify({
+    status: fresh.status,
+    players: fresh.players.map(p => p.id + ':' + p.name),
+    turnIdx: fresh.game?.turnIdx,
+    deck: fresh.game?.deck.length,
+    table: fresh.game?.table.length,
+    myHand: fresh.game?.hands?.[playerId]?.length,
+    updatedAt: fresh.updatedAt
+  });
+  if (serialized === lastSerialized) return;
+  lastSerialized = serialized;
+
+  state.lobby = fresh;
+  state.isHost = (fresh.hostId === playerId);
+
+  // screen transitions driven by status
+  if (fresh.status === 'playing' && state.screen !== 'game') {
+    state.screen = 'game';
+  } else if (fresh.status === 'over' && state.screen !== 'over') {
+    state.screen = 'over';
+  } else if (fresh.status === 'waiting' && state.screen !== 'lobby' && state.screen !== 'home') {
+    state.screen = 'lobby';
+  }
+
+  render();
+}
+
+// =============== HELPERS ===============
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+function toast(msg, cls = '') {
+  const log = document.getElementById('log');
+  const el = document.createElement('div');
+  el.className = 'toast ' + cls;
+  el.textContent = msg;
+  log.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+// boot
+render();
+</script>
+</body>
+</html>
